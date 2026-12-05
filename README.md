@@ -17,12 +17,20 @@
 - `state/seen.json`에 없는 공고만 알림 → 목록을 갱신해 자동 커밋
 - 소스별 최초 실행(해당 접두사 기록이 state에 없음)은 알림 없이 현재 목록만 기록
 
-## 알림 설정 (텔레그램)
-저장소 Settings → Secrets and variables → Actions 에 등록:
-- `TELEGRAM_BOT_TOKEN` — @BotFather 에서 발급
-- `TELEGRAM_CHAT_ID` — 봇에게 메시지를 보낸 뒤 `getUpdates` 로 확인
+## 알림
+설정된 채널 모두로 보낸다. 한 채널이 실패해도 나머지는 계속 보낸다.
 
-Secrets가 없으면 알림이 로그(stdout)에만 출력된다.
+**GitHub Issue (기본, 추가 설정 불필요)** — 새 공고마다 이슈를 만들고 소유자를 Assignee로
+지정한다. GitHub 모바일 앱의 Inbox/푸시로 알림이 온다.
+- 앱에서 푸시 알림을 켜 둔다(Settings → Notifications).
+- 다른 사람에게 배정하려면 Settings → Variables → Actions 에 `NOTIFY_ASSIGNEE` 등록.
+- 이슈에는 소스별 라벨(`us-commerce-bis`, `bis-website`)이 붙는다.
+
+**텔레그램 (선택)** — Settings → Secrets and variables → Actions 에 등록:
+`TELEGRAM_BOT_TOKEN`(@BotFather 발급), `TELEGRAM_CHAT_ID`.
+
+채널이 없거나 `--dry-run` 이면 로그(stdout)에만 출력한다.
+전송에 실패한 공고는 `state/seen.json`에 기록하지 않아 다음 실행에서 재시도한다.
 
 ## 로컬 테스트
 ```bash

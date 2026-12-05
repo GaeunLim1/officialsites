@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: watch-notices
@@ -22,10 +23,13 @@ jobs:
           python-version: "3.12"
       - name: Check for new notices
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOTIFY_ASSIGNEE: ${{ vars.NOTIFY_ASSIGNEE }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m src.watch
       - name: Commit state
+        if: always()   # watch 단계가 실패해도 이미 보낸 알림은 기록(중복 이슈 방지)
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "notice-watcher"

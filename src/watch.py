@@ -37,9 +37,15 @@ def main():
         if first_run:
             print(f"[{prefix}] first run: seeding {len(new)} items without notifying")
         else:
+            sent = []
             for item in sorted(new, key=lambda i: i["date"]):
-                notify.send(item, dry_run=dry_run)
-            print(f"[{prefix}] {len(new)} new item(s)")
+                if notify.send(item, dry_run=dry_run):
+                    sent.append(item)
+            print(f"[{prefix}] {len(new)} new item(s), {len(sent)} notified")
+            if len(sent) < len(new):
+                # 전송 실패 항목은 기록하지 않아 다음 실행에서 재시도한다.
+                failed.append(prefix)
+            new = sent
         added += [i["id"] for i in new]
 
     if not dry_run and added:
