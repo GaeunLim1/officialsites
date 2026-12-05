@@ -58,8 +58,9 @@ def _github_issue(item):
     body = "\n\n".join(
         p
         for p in [
-            f"**{item['type']}** · {item['date']}",
+            # 앱 받은 편지함 미리보기는 마크다운을 렌더링하지 않으므로 첫 줄은 서식 없이 쓴다.
             _clip(item["summary"], 1500),
+            f"{item['type']} · {item['date']}",
             item["url"],
             f"<sub>id: `{item['id']}`</sub>",
         ]
