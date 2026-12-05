@@ -5,13 +5,14 @@ import traceback
 from pathlib import Path
 
 from src import notify
-from src.sources import bis_site, us_commerce
+from src.sources import bis_site, mofcom, us_commerce
 
 STATE = Path(__file__).resolve().parent.parent / "state" / "seen.json"
 # (id 접두사, fetch 함수). 접두사는 각 소스가 만드는 item["id"]의 앞부분과 같아야 한다.
 SOURCES = [
     ("us", us_commerce.fetch),
     ("bis", bis_site.fetch),
+    ("cn", mofcom.fetch),
 ]
 MAX_SEEN = 2000  # 상태 파일이 무한정 커지지 않도록 최근 N개만 유지
 
