@@ -58,9 +58,11 @@ def _github_issue(item):
     body = "\n\n".join(
         p
         for p in [
-            # 앱 받은 편지함 미리보기는 마크다운을 렌더링하지 않으므로 첫 줄은 서식 없이 쓴다.
+            # 폰 푸시/받은 편지함 미리보기에는 이슈 제목이 안 나오고 본문 앞부분만 보인다.
+            # 그래서 본문 첫 줄을 공고 제목으로 하고, 마크다운 서식은 쓰지 않는다.
+            item["title"],
+            f"{item['source']} · {item['type']} · {item['date']}",
             _clip(item["summary"], 1500),
-            f"{item['type']} · {item['date']}",
             item["url"],
             f"<sub>id: `{item['id']}`</sub>",
         ]
